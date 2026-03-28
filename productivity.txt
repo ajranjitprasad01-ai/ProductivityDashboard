@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus-Flow | Personal Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --accent: #38bdf8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        #clock {
+            font-size: 5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        #greeting {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .todo-section {
+            text-align: left;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #334155;
+            color: white;
+        }
+
+        button {
+            padding: 10px;
+            background: var(--accent);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        li {
+            background: #334155;
+            margin-bottom: 5px;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="clock">00:00:00</div>
+        <div id="greeting">Hello!</div>
+
+        <div class="todo-section">
+            <input type="text" id="taskInput" placeholder="Add a focus task...">
+            <button onclick="addTask()">Add</button>
+            <ul id="taskList"></ul>
+        </div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('clock').textContent = timeString;
+
+            let message = "Good Evening";
+            if (hours < 12) message = "Good Morning";
+            else if (hours < 18) message = "Good Afternoon";
+            
+            document.getElementById('greeting').textContent = `${message}, set your focus.`;
+        }
+
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const val = input.value;
+            if (val === '') return;
+
+            const li = document.createElement('li');
+            li.innerHTML = `${val} <span style="cursor:pointer;color:#fb7185" onclick="this.parentElement.remove()">✕</span>`;
+            document.getElementById('taskList').appendChild(li);
+            input.value = '';
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
